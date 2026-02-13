@@ -1,0 +1,91 @@
+/* Reset พื้นฐาน */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    position: relative;
+}
+
+/* การ์ดหลัก */
+.card {
+    background: #fff0f5;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 360px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* header */
+.card-header h1 {
+    color: #e91e63;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+/* รูปภาพเรียงกัน */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.card-image {
+    width: 100%;
+    border-radius: 15px;
+    transition: transform 0.3s;
+}
+
+.card-image:hover {
+    transform: scale(1.05);
+}
+
+/* ข้อความ */
+.card-message {
+    color: #333;
+    font-size: 1em;
+    line-height: 1.5em;
+    margin-bottom: 15px;
+}
+
+/* หัวใจลอยพื้นหลัง */
+.heart-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
